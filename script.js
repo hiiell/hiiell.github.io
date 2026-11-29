@@ -1,4 +1,16 @@
-console.log("tes")
+
+const lastUpdated = "November 29, 2026";
+const special = "Thanks to Ann Song";
+
+document.querySelectorAll(".last-updated").forEach(el => {
+    el.textContent = lastUpdated;
+});
+
+document.querySelectorAll(".special").forEach(el => {
+    el.textContent = special;
+});
+
+  console.log("tes")
 
 
 function unfinished() {
