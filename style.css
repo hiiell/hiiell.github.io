@@ -215,6 +215,28 @@ button:not(:hover)
     margin-right: 15%;
 }
 
+.contact-me {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--body-font-family);
+    font-size: 0.9rem;
+}
+
+.contact-me a {
+    color: var(--muted-text);
+    transition: color 0.3s ease-in-out;
+}
+
+.contact-me a:hover {
+    color: var(--color-system);
+}
+
+.contact-border {
+    padding-top: 1.3rem;
+    border-bottom: 1.9px solid var(--primary-line);
+}
+
 .col-one,
 .col-two {
     border-radius: 5px;
@@ -251,11 +273,15 @@ button:not(:hover)
 }
 
 .col-one .hero-desc {
-    margin-top: 2%;
+    margin-top: 1%;
+    /*padding-bottom: 1.3rem;*/
+    border-bottom: none;
+    /*padding-top: 1.9rem;*/
     padding-bottom: 1.3rem;
 }
 
 .col-one h3 {
+    /*border-top: 1.9px solid var(--primary-line);*/
     padding-top: 1.3rem;
     color: var(--color-system);
     /*background: aqua;*/
@@ -428,6 +454,7 @@ button:hover {
     font-size: 0.76rem;
 
     color: var(--muted-text);
+    transition: color 0.3s ease-in-out;
 }
 
 .project-timeline p,
@@ -601,6 +628,7 @@ footer {
 
     .col-one p {
         font-size: 0.95rem;
+        padding-top: 0;
     }
 
     .col-one h3 {
