@@ -21,7 +21,7 @@ html {
 :root {
 
     --color-system: #87ceeb;
-    --muted-text: rgba(255, 255, 255, 0.45);
+    --muted-text: #999999;
 
 
     --primary-background: #111111;
@@ -63,7 +63,7 @@ body[data-theme="light"] {
     --primary-background: #ffffff;
     --primary-text: #111111;
     --primary-line: rgb(221, 221, 221);
-    --muted-text: rgba(0, 0, 0, 0.45);
+    --muted-text: #444444;
     --color-system: blue;
 
 }
@@ -753,12 +753,14 @@ footer {
 
 /*      project.html dibawha     */
 
-.projects-page {
+.projects-page,
+.collections-page {
     margin: 0 15%;
     padding: 10px 10px 40px;
 }
 
-.projects-header h1 {
+.projects-header h1,
+.collections-header h1 {
     /*font-family: var(--header-3-font-family, "Source Serif 4", serif);*/
     /*font-size: 1.1rem;*/
     /*font-weight: 600;*/
@@ -890,4 +892,233 @@ footer {
     .project-card-body {
         gap: 8px;
     }
+}
+
+/*Collections page*/
+
+/* =================================
+   COLLECTIONS
+================================= */
+
+.collections-page {
+    margin: 0 15%;
+    padding: 10px 10px 40px;
+}
+
+
+/* Collection list */
+
+.collections-card {
+    padding-top: 0.65rem;
+    font-family: var(--body-font-family);
+}
+
+.collections-card p {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    padding: 0.55rem 0;
+}
+
+.collections-card a {
+    color: var(--muted-text);
+    cursor: pointer;
+    transition: color 0.3s ease-in-out;
+    text-decoration: underline;
+    font-family: var(--body-font-family);
+}
+
+.collections-card a:hover {
+    color: var(--color-system);
+}
+
+.collections-card span {
+    color: var(--muted-text);
+    font-size: 0.8rem;
+    font-family: var(--body-font-family);
+}
+
+.collection-modal {
+    width: min(560px, calc(100% - 2rem));
+    max-height: 80vh;
+
+    margin: auto;
+    padding: 0;
+
+    border: 1px solid var(--primary-line);
+    border-radius: 0;
+
+    background: var(--primary-background);
+    color: var(--primary-text);
+
+    overflow: auto;
+}
+
+.collection-modal::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(2px);
+}
+
+.collection-modal[open] {
+    animation: collection-appear 0.2s ease-out;
+}
+
+@keyframes collection-appear {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.collection-modal-content {
+    padding: clamp(1.2rem, 4vw, 2rem);
+}
+
+
+/* Header */
+
+.collection-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    padding-bottom: 1rem;
+
+    border-bottom: 1px solid var(--primary-line);
+}
+
+.collection-modal-label {
+    color: var(--label-text);
+    font-family: var(--body-font-family);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+}
+
+.collection-modal-header h2 {
+    margin-top: 0.4rem;
+
+    font-family: var(--main-title-font-family);
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+
+
+/* Close */
+
+.collection-modal-close {
+    border: none;
+    background: none;
+
+    color: var(--muted-text);
+
+    font-family: var(--body-font-family);
+    font-size: 1.5rem;
+    font-weight: 300;
+
+    cursor: pointer;
+    transition: color 0.3s ease;
+
+    animation: none;
+    text-shadow: none;
+}
+
+.collection-modal-close:hover {
+    color: var(--color-system);
+
+    animation: none;
+    text-shadow: none;
+}
+
+
+/* Description */
+
+.collection-modal-description {
+    padding: 1rem 0;
+
+    color: var(--muted-text);
+
+    font-family: var(--body-font-family);
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+
+/* Entries */
+
+.collection-entries {
+    font-family: var(--body-font-family);
+    font-size: 0.85rem;
+}
+
+.collection-entries ul {
+    list-style: none;
+}
+
+.collection-entries li {
+    padding: 0.75rem 0;
+
+    border-top: 1px solid var(--primary-line);
+}
+
+.collection-entry-title {
+    display: block;
+    color: var(--primary-text);
+}
+
+.collection-entry-detail {
+    display: block;
+    padding-top: 0.25rem;
+
+    color: var(--muted-text);
+    font-size: 0.75rem;
+}
+
+#collectionEmpty {
+    padding: 1.5rem 0;
+
+    color: var(--muted-text);
+    font-size: 0.8rem;
+}
+
+
+/* Footer */
+
+.collection-modal-footer {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 1.5rem;
+    padding-top: 0.8rem;
+
+    border-top: 1px solid var(--primary-line);
+
+    color: var(--label-text);
+    font-family: var(--body-font-family);
+    font-size: 0.65rem;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .collections-page {
+        margin: 0 5%;
+    }
+
+    .collections-card p {
+        font-size: 0.85rem;
+    }
+
+    .collection-modal {
+        width: calc(100% - 2rem);
+        max-height: 85vh;
+    }
+
 }

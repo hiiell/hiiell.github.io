@@ -7,7 +7,110 @@
 	<link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-	<h1>COming soon</h1>
-	<a href="index.html">back</a>
+    <div class="title">
+        <h1>Collections</h1>
+        <div class="nav-row">
+            <nav class="navbar">
+                <a href="index.html" data-i18n="home">home</a>
+                <a href="projects.html" data-i18n="projects">projects</a>
+                <a href="collections.html" data-i18n="collections">collections</a>
+            </nav>
+
+            <!--<button id="langToggle" class="lang-toggle" aria-label="swith lang">en</button>-->
+            <button id="themeToggle" class="theme-toggle" aria-label="switch theme" data-i18n="dark">dark</button>
+        </div>
+    </div>
+
+    <section class="collections-page">
+        
+        <!--<div class="collections-header">
+            <h1>Collections</h1>
+        </div>-->
+        
+        <div class="collections-card">
+        
+            <p>
+                <a href="#mioa"
+                   data-collection="mioa"
+                   aria-haspopup="dialog"
+                   aria-controls="collectionModal">
+                    Mioa
+                </a>
+                <span>A little collection of cats.</span>
+            </p>
+        
+            <p>
+                <a href="#movies"
+                   data-collection="movies"
+                   aria-haspopup="dialog"
+                   aria-controls="collectionModal">
+                    Movies
+                </a>
+                <span>Movies I've watched.</span>
+            </p>
+        
+        </div>
+    
+    
+        <!-- Modal -->
+    
+        <dialog class="collection-modal" id="collectionModal">
+    
+            <div class="collection-modal-content">
+    
+                <div class="collection-modal-header">
+    
+                    <div>
+                        <span class="collection-modal-label">
+                            COLLECTION
+                        </span>
+    
+                        <h2 id="modalTitle">Collection</h2>
+                    </div>
+    
+                    <button
+                        type="button"
+                        id="closeCollectionModal"
+                        class="collection-modal-close"
+                        aria-label="Close">
+                        ×
+                    </button>
+    
+                </div>
+    
+                <p
+                    class="collection-modal-description"
+                    id="modalDescription">
+                </p>
+    
+                <div class="collection-entries">
+    
+                    <p id="collectionEmpty" hidden>
+                        Nothing here yet.
+                    </p>
+    
+                    <ul id="collectionEntries" hidden></ul>
+    
+                </div>
+    
+                <footer class="collection-modal-footer">
+                    <span id="collectionCount">0 items</span>
+                    <span class="special"></span>
+                </footer>
+    
+            </div>
+    
+        </dialog>
+    
+    
+        <footer>
+            <p class="last-updated"></p>
+            <span class="special"></span>
+        </footer>
+    
+    </section>
+        
+    <script src="script.js"></script>
 </body>
 </html>
+    
