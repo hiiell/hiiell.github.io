@@ -54,10 +54,10 @@ updateThemeLabel();
                     date: "2026-08-17"
                 },
                 {
-                    name: "one last frame",
+                    name: "cat and tie",
                     assets: ["assets/collections/time-capsule/best (3).jpg"],
-                    description: "Picked up our certificates and lingered a little longer before going our separate ways.",
-                    date: "2026-10-23"
+                    description: "tie",
+                    date: "2025-07-19"
                 },
                 {
                     name: "full house",
@@ -72,16 +72,16 @@ updateThemeLabel();
                     date: "2024-10-10"
                 },
                 {
-                    name: "tim billing",
+                    name: "tahfidz sore",
                     assets: ["assets/collections/time-capsule/best (6).jpg"],
-                    description: "minum",
-                    date: "2024-11-23"
+                    description: "rutin",
+                    date: "2026-04-29"
                 },
                 {
-                    name: "Mentoring",
+                    name: "lastday at BLK",
                     assets: ["assets/collections/time-capsule/best (7).jpg"],
-                    description: "mentoring new interns",
-                    date: "2024-11-29"
+                    description: "where am i?",
+                    date: "2026-10-23"
                 },
                 {
                     name: "billing team",
