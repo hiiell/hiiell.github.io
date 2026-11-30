@@ -1109,6 +1109,7 @@ footer {
     text-align: left;
     padding: 0.65rem 0.5rem;
     border-bottom: 1px solid var(--primary-line);
+    white-space: nowrap;
 }
 
 .collection-table th {

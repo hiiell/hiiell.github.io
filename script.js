@@ -134,9 +134,25 @@ updateThemeLabel();
             columns: ["Title", "Plot", "Acting", "Pacing", "Visuals", "Writing", "Ending", "Overall"],
             rows: [
                 {
-                    image: "assets/collections/movies/interstellar.jpg",
-                    cells: ["Interstellar", 4.5, 4.5, 4, 5, 5, 4, "9.5/10"]
-                }
+                    image: "assets/collections/movies/paprika-2006.jpg",
+                    cells: ["Paprika", 4.5, 4.5, 4, 5, 5, 4.5, "9.2/10"]
+                },
+                {
+                    image: "assets/collections/movies/empirestrikeback-1980.jpg",
+                    cells: ["Star Wars : The Empire Strike Back", 4.5, 5, 5, 4.5, 5, 5, "9.6/10"]
+                },
+                {
+                    image: "assets/collections/movies/djangounchained-2012.jpg",
+                    cells: ["Django Unchained", 4.5, 5, 4.5, 4.5, 5, 5, "9.5/10"]
+                },
+                {
+                    image: "assets/collections/movies/theodyssey-2026.jpg",
+                    cells: ["The Odyssey", 4.5, 5, 5, 5, 4.5, 5, "9.6/10"]
+                },
+                {
+                    image: "assets/collections/movies/paristexas-1984.jpg",
+                    cells: ["Paris, Texas", 4.5, 5, 5, 5, 5, 5, "9.8/10"]
+                },
             ]
         }
     };
