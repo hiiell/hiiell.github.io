@@ -96,7 +96,7 @@ updateThemeLabel();
                     date: "2025-10-23"
                 },
                 {
-                    name: "santri day",
+                    name: "hari santri",
                     assets: ["assets/collections/time-capsule/best (10).jpg"],
                     description: "incomplete frame",
                     date: "2025-10-23"
