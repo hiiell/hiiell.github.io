@@ -42,16 +42,76 @@ updateThemeLabel();
             ],
             items: [
                 {
-                    name: "Iya",
+                    name: "6",
                     assets: ["assets/collections/time-capsule/best (1).jpg"],
-                    description: "Moments I kept before time moved on.",
+                    description: "bff",
+                    date: "2025-09-25"
+                },
+                {
+                    name: "2026 Independence day",
+                    assets: ["assets/collections/time-capsule/best (2).jpg"],
+                    description: "berangkat - upacara - ambil hadiah - pulang",
+                    date: "2026-08-17"
+                },
+                {
+                    name: "one last frame",
+                    assets: ["assets/collections/time-capsule/best (3).jpg"],
+                    description: "Picked up our certificates and lingered a little longer before going our separate ways.",
+                    date: "2026-10-23"
+                },
+                {
+                    name: "full house",
+                    assets: ["assets/collections/time-capsule/best (4).jpg"],
+                    description: "almost almost",
+                    date: "2024-01-20"
+                },
+                {
+                    name: "Danone aqua internship",
+                    assets: ["assets/collections/time-capsule/best (5).jpg"],
+                    description: "orang prancis",
+                    date: "2024-10-10"
+                },
+                {
+                    name: "tim billing",
+                    assets: ["assets/collections/time-capsule/best (6).jpg"],
+                    description: "minum",
+                    date: "2024-11-23"
+                },
+                {
+                    name: "Mentoring",
+                    assets: ["assets/collections/time-capsule/best (7).jpg"],
+                    description: "mentoring new interns",
+                    date: "2024-11-29"
+                },
+                {
+                    name: "billing team",
+                    assets: ["assets/collections/time-capsule/best (8).jpg"],
+                    description: "sama aja",
+                    date: "2024-11-23"
+                },
+                {
+                    name: "santri day",
+                    assets: ["assets/collections/time-capsule/best (9).jpg"],
+                    description: "incomplete frame",
                     date: "2025-10-23"
                 },
                 {
-                    name: "Independence day",
-                    assets: ["assets/collections/time-capsule/best (2).jpg"],
-                    description: "Moments I kept before time moved on.",
-                    date: "2026-08-17"
+                    name: "santri day",
+                    assets: ["assets/collections/time-capsule/best (10).jpg"],
+                    description: "incomplete frame",
+                    date: "2025-10-23"
+                },
+                {
+                    name: "graduation",
+                    assets: ["assets/collections/time-capsule/best (11).jpg"],
+                    description: "begitulah",
+                    date: "2026-05-04"
+                },
+                {
+                    name: "first meet",
+                    assets: ["assets/collections/time-capsule/best (12).jpg"],
+                    description: "50",
+                    date: "2026-07-22"
                 }
             ]
         },
