@@ -51,9 +51,8 @@ updateThemeLabel();
                     name: "Independence day",
                     assets: ["assets/collections/time-capsule/best (2).jpg"],
                     description: "Moments I kept before time moved on.",
-                    date: "2026-8-17"
-              },
-                
+                    date: "2026-08-17"
+                }
             ]
         },
         "movies": {
@@ -63,32 +62,25 @@ updateThemeLabel();
             sortOptions: [
                 { label: "A–Z", col: "0" },
                 { label: "Plot", col: "1" },
-                { label: "Visuals", col: "2" },
-                { label: "Acting", col: "3" },
-                { label: "Writing", col: "4" },
-                { label: "Ending", col: "5" },
-                { label: "Rating", col: "6" }
+                { label: "Acting", col: "2" },
+                { label: "Pacing", col: "3" },
+                { label: "Cinematography", col: "4" },
+                { label: "Writing", col: "5" },
+                { label: "Ending", col: "6" },
+                { label: "Overall", col: "7" }
             ],
-            starCols: [1, 2, 3, 4, 5],
-            ratingCol: 6,
-            columns: ["Title", "Plot", "Visuals", "Acting", "Writing", "Ending", "Rating"],
+            starCols: [1, 2, 3, 4, 5, 6],
+            ratingCol: 7,
+            columns: ["Title", "Plot", "Acting", "Pacing", "Cinematography", "Writing", "Ending", "Overall"],
             rows: [
                 {
                     image: "assets/collections/movies/interstellar.jpg",
-                    cells: ["Interstellar", 4.5, 5, 4.5, 5, 4, "9.5/10"]
+                    cells: ["Interstellar", 4.5, 4.5, 4, 5, 5, 4, "9.5/10"]
                 }
             ]
         }
     };
-    
-    // Plot
-    // Acting
-    // Pacing
-    // Cinematography
-    // Writing
-    // ending
-    // overall
-    
+
     const overlay = document.getElementById("modal-overlay");
     if (!overlay) return;
 
@@ -251,6 +243,7 @@ updateThemeLabel();
 
             const hasImages = rows.some(r => r.image);
             const wrapper = document.createElement("div");
+            wrapper.className = "table-wrap";
             wrapper.style.overflowX = "auto";
 
             const table = document.createElement("table");
@@ -267,6 +260,9 @@ updateThemeLabel();
             thead.appendChild(hr);
 
             const tbody = document.createElement("tbody");
+            const mobileList = document.createElement("div");
+            mobileList.className = "mobile-movie-list";
+
             rows.forEach(row => {
                 const tr = document.createElement("tr");
                 if (hasImages) {
@@ -296,11 +292,63 @@ updateThemeLabel();
                     tr.appendChild(td);
                 });
                 tbody.appendChild(tr);
+
+                if (currentKey === "movies") {
+                    const mCard = document.createElement("div");
+                    mCard.className = "mobile-movie-card";
+
+                    if (row.image) {
+                        const mImg = document.createElement("img");
+                        mImg.src = row.image;
+                        mImg.alt = row.cells[0] || "";
+                        mImg.className = "mobile-movie-img";
+                        mImg.addEventListener("click", (e) => {
+                            e.stopPropagation();
+                            openLightbox(row.image, row.cells[0]);
+                        });
+                        mCard.appendChild(mImg);
+                    }
+
+                    const mDetails = document.createElement("div");
+                    mDetails.className = "mobile-movie-details";
+
+                    const mTitle = document.createElement("div");
+                    mTitle.className = "mobile-movie-title";
+                    mTitle.textContent = row.cells[0] || "";
+                    mDetails.appendChild(mTitle);
+
+                    row.cells.forEach((cell, idx) => {
+                        if (idx === 0 || idx === ratingCol) return;
+                        const itemRow = document.createElement("div");
+                        itemRow.className = "mobile-movie-row";
+                        const labelSpan = document.createElement("span");
+                        labelSpan.className = "mobile-movie-label";
+                        labelSpan.textContent = data.columns[idx] + ":";
+                        const valSpan = document.createElement("span");
+                        valSpan.className = "mobile-movie-val";
+                        valSpan.textContent = starCols.includes(idx) ? `${cell}/5` : cell;
+                        itemRow.append(labelSpan, valSpan);
+                        mDetails.appendChild(itemRow);
+                    });
+
+                    if (ratingCol !== -1 && row.cells[ratingCol] !== undefined) {
+                        const mScore = document.createElement("div");
+                        mScore.className = "mobile-movie-score";
+                        mScore.textContent = `Overall: ${row.cells[ratingCol]}`;
+                        mDetails.appendChild(mScore);
+                    }
+
+                    mCard.appendChild(mDetails);
+                    mobileList.appendChild(mCard);
+                }
             });
 
             table.append(thead, tbody);
             wrapper.appendChild(table);
             modalBody.appendChild(wrapper);
+            if (currentKey === "movies") {
+                modalBody.appendChild(mobileList);
+            }
         }
     }
 
