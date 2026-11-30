@@ -90,15 +90,15 @@ updateThemeLabel();
                     date: "2024-11-23"
                 },
                 {
-                    name: "santri day",
+                    name: "hari santri",
                     assets: ["assets/collections/time-capsule/best (9).jpg"],
-                    description: "incomplete frame",
+                    description: "ga lengkap",
                     date: "2025-10-23"
                 },
                 {
                     name: "hari santri",
                     assets: ["assets/collections/time-capsule/best (10).jpg"],
-                    description: "incomplete frame",
+                    description: "ye",
                     date: "2025-10-23"
                 },
                 {
