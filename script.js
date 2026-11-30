@@ -15,20 +15,28 @@ function unfinished() {
 
 const themeToggle = document.getElementById("themeToggle");
 
-let currentTheme = "dark";
+let currentTheme = localStorage.getItem("theme") || "dark";
 
 function updateThemeLabel() {
-    themeToggle.textContent = currentTheme;
+    if (themeToggle) {
+        themeToggle.textContent = currentTheme;
+    }
 }
 
-themeToggle.addEventListener("click", () => {
-    currentTheme = currentTheme === "dark" ? "light" : "dark";
-    document.body.dataset.theme = currentTheme;
+function applyTheme(theme) {
+    document.body.dataset.theme = theme;
     updateThemeLabel();
-});
+}
 
-document.body.dataset.theme = currentTheme;
-updateThemeLabel();
+applyTheme(currentTheme);
+
+if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+        currentTheme = currentTheme === "dark" ? "light" : "dark";
+        localStorage.setItem("theme", currentTheme);
+        applyTheme(currentTheme);
+    });
+}
 
 (function () {
     const collectionData = {
