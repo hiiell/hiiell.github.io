@@ -899,7 +899,7 @@ footer {
     font-family: var(--body-font-family);
     font-size: 0.95rem;
     line-height: 1.65;
-    color: var(--muted-text);
+    color: var(--primary-text);
     margin-bottom: 1.5rem;
 }
 
@@ -907,13 +907,13 @@ footer {
     display: inline-block;
     font-family: var(--body-font-family);
     font-size: 1rem;
-    /*font-weight: 700;*/
+    font-weight: 700;
     color: var(--muted-text);
     text-decoration: underline;
-    /*text-decoration-color: var(--muted-text);*/
-    /*text-underline-offset: 3px;*/
+    text-decoration-color: var(--muted-text);
+    text-underline-offset: 3px;
     cursor: pointer;
-    /*margin-bottom: 0.15rem;*/
+    margin-bottom: 0.15rem;
     transition: color 0.25s ease, text-decoration-color 0.25s ease;
 }
 
@@ -941,8 +941,8 @@ footer {
 .modal {
     position: relative;
     width: 100%;
-    max-width: 760px;
-    max-height: 85vh;
+    max-width: 900px;
+    max-height: 60vh;
     overflow-y: auto;
     background: var(--primary-background);
     color: var(--primary-text);

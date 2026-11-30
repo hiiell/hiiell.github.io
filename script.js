@@ -69,10 +69,6 @@ updateThemeLabel();
                 {
                     image: "assets/movies/interstellar.jpg",
                     cells: ["Interstellar", 4.5, 5, 4.5, 5, 4, "9.5/10"]
-                },
-                {
-                    image: "assets/movies/whiplash.jpg",
-                    cells: ["Whiplash", 5, 4, 5, 5, 5, "9.8/10"]
                 }
             ]
         }
