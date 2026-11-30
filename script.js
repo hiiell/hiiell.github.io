@@ -64,14 +64,14 @@ updateThemeLabel();
                 { label: "Plot", col: "1" },
                 { label: "Acting", col: "2" },
                 { label: "Pacing", col: "3" },
-                { label: "Cinematography", col: "4" },
+                { label: "Visuals", col: "4" },
                 { label: "Writing", col: "5" },
                 { label: "Ending", col: "6" },
                 { label: "Overall", col: "7" }
             ],
             starCols: [1, 2, 3, 4, 5, 6],
             ratingCol: 7,
-            columns: ["Title", "Plot", "Acting", "Pacing", "Cinematography", "Writing", "Ending", "Overall"],
+            columns: ["Title", "Plot", "Acting", "Pacing", "Visuals", "Writing", "Ending", "Overall"],
             rows: [
                 {
                     image: "assets/collections/movies/interstellar.jpg",
