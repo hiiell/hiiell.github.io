@@ -32,9 +32,9 @@ updateThemeLabel();
 
 (function () {
     const collectionData = {
-        "cs-notes": {
+        "time-capsule": {
             type: "grid",
-            title: "CS & Systems Notes",
+            title: "time capsule",
             defaultSort: { col: "date", dir: -1 },
             sortOptions: [
                 { label: "A–Z", col: "name" },
@@ -42,11 +42,18 @@ updateThemeLabel();
             ],
             items: [
                 {
-                    name: "Memory Layout & Ownership",
-                    assets: [],
-                    description: "Ringkasan cara kerja stack, heap, dan manajemen memori tanpa garbage collector.",
-                    date: "2026-11-15"
-                }
+                    name: "Iya",
+                    assets: ["assets/collections/time-capsule/best (1).jpg"],
+                    description: "Moments I kept before time moved on.",
+                    date: "2025-10-23"
+                },
+                {
+                    name: "Independence day",
+                    assets: ["assets/collections/time-capsule/best (2).jpg"],
+                    description: "Moments I kept before time moved on.",
+                    date: "2026-8-17"
+              },
+                
             ]
         },
         "movies": {
@@ -67,7 +74,7 @@ updateThemeLabel();
             columns: ["Title", "Plot", "Visuals", "Acting", "Writing", "Ending", "Rating"],
             rows: [
                 {
-                    image: "assets/movies/interstellar.jpg",
+                    image: "assets/collections/movies/interstellar.jpg",
                     cells: ["Interstellar", 4.5, 5, 4.5, 5, 4, "9.5/10"]
                 }
             ]
