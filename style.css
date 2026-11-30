@@ -686,7 +686,7 @@ footer {
     /**/
 
     footer {
-        border-bottom: 1.9px solid var(--primary-line);
+        /*border-bottom: 1.9px solid var(--primary-line);*/
         padding-bottom: 1rem;
         padding-top: 2rem;
         /*font-size: 1rem;*/
