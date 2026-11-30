@@ -1,4 +1,4 @@
-const lastUpdated = "Last updated: November 30, 2026";
+const lastUpdated = "Last updated: December 01, 2026";
 const special = "Thanks to Ann Song";
 
 document.querySelectorAll(".last-updated").forEach(el => {
@@ -42,9 +42,9 @@ updateThemeLabel();
             ],
             items: [
                 {
-                    name: "6",
+                    name: "oke",
                     assets: ["assets/collections/time-capsule/best (1).jpg"],
-                    description: "bff",
+                    description: "oke",
                     date: "2025-09-25"
                 },
                 {
