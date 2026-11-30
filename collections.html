@@ -4,6 +4,9 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Collections</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="style.css"/>
 </head>
 <body>
@@ -16,101 +19,44 @@
                 <a href="collections.html" data-i18n="collections">collections</a>
             </nav>
 
-            <!--<button id="langToggle" class="lang-toggle" aria-label="swith lang">en</button>-->
             <button id="themeToggle" class="theme-toggle" aria-label="switch theme" data-i18n="dark">dark</button>
         </div>
     </div>
 
     <section class="collections-page">
+
+        <!--add a collection-->
         
-        <!--<div class="collections-header">
-            <h1>Collections</h1>
-        </div>-->
-        
-        <div class="collections-card">
-        
-            <p>
-                <a href="#mioa"
-                   data-collection="mioa"
-                   aria-haspopup="dialog"
-                   aria-controls="collectionModal">
-                    Mioa
-                </a>
-                <span>A little collection of cats.</span>
-            </p>
-        
-            <p>
-                <a href="#movies"
-                   data-collection="movies"
-                   aria-haspopup="dialog"
-                   aria-controls="collectionModal">
-                    Movies
-                </a>
-                <span>Movies I've watched.</span>
-            </p>
-        
+        <div class="project-item">
+            <span class="collection-item" data-collection="cs-notes">Highschool</span><br />
+            special
         </div>
-    
-    
-        <!-- Modal -->
-    
-        <dialog class="collection-modal" id="collectionModal">
-    
-            <div class="collection-modal-content">
-    
-                <div class="collection-modal-header">
-    
-                    <div>
-                        <span class="collection-modal-label">
-                            COLLECTION
-                        </span>
-    
-                        <h2 id="modalTitle">Collection</h2>
-                    </div>
-    
-                    <button
-                        type="button"
-                        id="closeCollectionModal"
-                        class="collection-modal-close"
-                        aria-label="Close">
-                        ×
-                    </button>
-    
-                </div>
-    
-                <p
-                    class="collection-modal-description"
-                    id="modalDescription">
-                </p>
-    
-                <div class="collection-entries">
-    
-                    <p id="collectionEmpty" hidden>
-                        Nothing here yet.
-                    </p>
-    
-                    <ul id="collectionEntries" hidden></ul>
-    
-                </div>
-    
-                <footer class="collection-modal-footer">
-                    <span id="collectionCount">0 items</span>
-                    <span class="special"></span>
-                </footer>
-    
-            </div>
-    
-        </dialog>
-    
-    
+        
+        <div class="project-item">
+            <span class="collection-item" data-collection="movies">Movies</span><br />
+            A catalog of films I've watched and rated.
+        </div>
+        
         <footer>
             <p class="last-updated"></p>
             <span class="special"></span>
         </footer>
-    
     </section>
-        
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <button class="modal-close" id="modal-close">✕</button>
+            <div class="modal-title" id="modal-title"></div>
+            <input class="modal-search" id="modal-search" placeholder="Search..." autocomplete="off" />
+            <div class="modal-sort" id="modal-sort"></div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
-    
