@@ -56,7 +56,7 @@ if (themeToggle) {
                     date: "2025-09-25"
                 },
                 {
-                    name: "2026 Independence day",
+                    name: "17 an",
                     assets: ["assets/collections/time-capsule/best (2).jpg"],
                     description: "berangkat - upacara - ambil hadiah - pulang",
                     date: "2026-08-17"
@@ -116,7 +116,7 @@ if (themeToggle) {
                     date: "2026-05-04"
                 },
                 {
-                    name: "first meet",
+                    name: "day 1",
                     assets: ["assets/collections/time-capsule/best (12).jpg"],
                     description: "50",
                     date: "2026-07-22"
