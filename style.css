@@ -7,7 +7,6 @@ html {
     scrollbar-gutter: stable;
 }
 
-/*Margin atas bawah tiap garis 5%*/
 
 * {
     margin: 0;
@@ -253,7 +252,7 @@ button:not(:hover)
     /*background-color: tomato;*/
     font-family: var(--header-one-font-family);
     font-optical-sizing: auto;
-    font-weight: 100px;
+    /*font-weight: 1;*/
     font-style: italic;
     /*border-bottom: 1px solid var(--primary-line);*/
     /*padding-bottom: 4%;*/
@@ -432,7 +431,6 @@ button:hover {
 }
 
 .project-link,
-.experience.link,
 .education-link {
     display: flex;
     /*justify-content: space-between;*/
