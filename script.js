@@ -1015,6 +1015,8 @@ if (themeToggle) {
                         } else {
                             valSpan.textContent = cell;
                         }
+                        itemRow.append(labelSpan, valSpan);
+                        mDetails.appendChild(itemRow);
                     });
 
                     if (ratingCol !== -1 && row.cells[ratingCol] !== undefined) {
