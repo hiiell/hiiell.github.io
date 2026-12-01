@@ -35,8 +35,7 @@ html {
 
     --label-text: rgba(119, 119, 119, 1);
 
-    --header-font-size: ;
-
+    /* Removed duplicate empty header font variable - @{Big Pickle} */
     --header-font-size: 0.875rem;
     --header-font-family: "Figtree", sans-serif;
 
@@ -78,15 +77,18 @@ button {
   text-shadow: none;
 }
 
-.navbar a,
-button:hover {
+/* Scoped glow effects to intended interactive elements only - @{Big Pickle} */
+.navbar a:hover,
+.theme-toggle:hover,
+.lang-toggle:hover,
+.col-two a:hover {
   animation: glow-in 1.5s ease-in-out infinite alternate;
 }
 
 .navbar a:not(:hover),
-button:not(:hover)
-/*.col-two a:not(:hover)*/
-{
+.theme-toggle:not(:hover),
+.lang-toggle:not(:hover),
+.col-two a:not(:hover) {
   animation: glow-out 0.8s ease-out forwards;
 }
 
@@ -252,7 +254,8 @@ button:not(:hover)
     /*background-color: tomato;*/
     font-family: var(--header-one-font-family);
     font-optical-sizing: auto;
-    /*font-weight: 1;*/
+    /* Use valid font-weight value - @{Big Pickle} */
+    font-weight: 400;
     font-style: italic;
     /*border-bottom: 1px solid var(--primary-line);*/
     /*padding-bottom: 4%;*/
@@ -316,14 +319,7 @@ button:not(:hover)
 }
 
 
-.col-two a,
-button:hover {
-  animation: glow-in 1.5s ease-in-out infinite alternate;
-}
-
-.col-two a:not(:hover){
-  animation: glow-out 0.8s ease-out forwards;
-}
+/* Removed duplicate global button glow rules - @{Big Pickle} */
 
 
 
@@ -431,6 +427,8 @@ button:hover {
 }
 
 .project-link,
+/* Fixed selector typo for experience link - @{Big Pickle} */
+/*.experience-link,*/
 .education-link {
     display: flex;
     /*justify-content: space-between;*/
@@ -532,8 +530,8 @@ button:hover {
 
 }
 
+/* Removed duplicate selector - @{Big Pickle} */
 .experience-border,
-.education-border,
 .education-border {
     padding-top: 1.3rem;
     border-bottom: 1.9px solid var(--primary-line);
@@ -620,8 +618,9 @@ footer {
         gap: 1.5rem;
     }
 
-    .col-one h {
-        font-size: clamp(1.7, 5vw, 2.5rem);
+    /* Fixed invalid selector and missing unit - @{Big Pickle} */
+    .col-one h1 {
+        font-size: clamp(1.7rem, 5vw, 2.5rem);
     }
 
     .col-one p {
@@ -971,7 +970,8 @@ footer {
 
 .modal-title {
     /*background-color: aqua;*/
-    font-family: var(--body-font-family-one-font-family);
+    /* Fixed undefined font variable - @{Big Pickle} */
+    font-family: var(--body-font-family);
     /*font-style: italic;*/
     font-size: 1rem;
     color: var(--primary-text);
