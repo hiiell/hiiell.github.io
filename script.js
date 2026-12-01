@@ -140,27 +140,616 @@ if (themeToggle) {
             starCols: [1, 2, 3, 4, 5, 6],
             ratingCol: 7,
             columns: ["Title", "Plot", "Acting", "Pacing", "Visuals", "Writing", "Ending", "Overall"],
+            // Imported from Letterboxd diary CSV (B1 dedupe, Overall uses Rating*1.9) - @{Big Pickle}
             rows: [
                 {
-                    image: "assets/collections/movies/paprika-2006.jpg",
-                    cells: ["Paprika", 4.5, 4.5, 4, 5, 5, 4.5, "9.2/10"]
+                    image: "",
+                    cells: ["(500) Days of Summer", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "assets/collections/movies/forrestgump-1994.jpg",
+                    cells: ["Forrest Gump", 4.5, 5, 5, 5, 5, 5, "9.8/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Green Book", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Star Wars: Episode I – The Phantom Menace", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Princess Mononoke", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Get Out", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Parasite", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Star Wars: Episode II – Attack of the Clones", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Star Wars: Episode III – Revenge of the Sith", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Star Wars", 0, 0, 0, 0, 0, 0, "8.6/10"]
                 },
                 {
                     image: "assets/collections/movies/empirestrikeback-1980.jpg",
                     cells: ["Star Wars : The Empire Strike Back", 4.5, 5, 5, 4.5, 5, 5, "9.6/10"]
                 },
                 {
-                    image: "assets/collections/movies/djangounchained-2012.jpg",
-                    cells: ["Django Unchained", 4.5, 5, 4.5, 4.5, 5, 5, "9.5/10"]
+                    image: "",
+                    cells: ["Return of the Jedi", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Star Wars: The Force Awakens", 0, 0, 0, 0, 0, 0, "3.8/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Star Wars: The Last Jedi", 0, 0, 0, 0, 0, 0, "3.8/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Wreck-It Ralph", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Star Wars: The Rise of Skywalker", 0, 0, 0, 0, 0, 0, "5.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Cast Away", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Harry Potter and the Philosopher's Stone", 0, 0, 0, 0, 0, 0, "5.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Green Mile", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Whisper of the Heart", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Saving Private Ryan", 0, 0, 0, 0, 0, 0, "8.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Escape from Alcatraz", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Siege at Thorn High", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Core", 0, 0, 0, 0, 0, 0, "5.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Despicable Me", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Despicable Me 2", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Rocky IV", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["World War Z", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Toy Story", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Toy Story 2", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Toy Story 3", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Toy Story 4", 0, 0, 0, 0, 0, 0, "8.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Captain Phillips", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Nun", 0, 0, 0, 0, 0, 0, "5.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Inside Out", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Wind Rises", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Kingsman: The Secret Service", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Bruce Almighty", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Texas Chainsaw Massacre", 0, 0, 0, 0, 0, 0, "5.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Catch Me If You Can", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["A Man Called Otto", 0, 0, 0, 0, 0, 0, "8.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Shutter Island", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Guardians of the Galaxy", 0, 0, 0, 0, 0, 0, "8.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Sew Torn", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["El Camino: A Breaking Bad Movie", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Terminator", 0, 0, 0, 0, 0, 0, "8.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Terminator 2: Judgment Day", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Moonfall", 0, 0, 0, 0, 0, 0, "5.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Greenland", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Astronaut", 0, 0, 0, 0, 0, 0, "5.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Terminator 3: Rise of the Machines", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Geostorm", 0, 0, 0, 0, 0, 0, "5.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Quake", 0, 0, 0, 0, 0, 0, "5.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Terminal", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["American Psycho", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Men in Black", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Men in Black II", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Pursuit of Happyness", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["One Battle After Another", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Bridge to Terabithia", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Social Network", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Oblivion", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Home Alone", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Boruto: Naruto the Movie", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Hunt", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["John Wick", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["John Wick: Chapter 2", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["John Wick: Chapter 3 – Parabellum", 0, 0, 0, 0, 0, 0, "8.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["John Wick: Chapter 4", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Fight Club", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Rogue One: A Star Wars Story", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Yesterday", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Obi-Wan Kenobi", 0, 0, 0, 0, 0, 0, "8.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Stranger Things 5: The Finale", 0, 0, 0, 0, 0, 0, "3.8/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Chernobyl", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Se7en", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Matrix", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Rudy Habibie", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Habibie & Ainun", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "assets/collections/movies/aclockworkorange-1971.jpg",
+                    cells: ["A Clockwork Orange", 5, 5, 5, 5, 5, 4.5, "9.8/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Back to the Future", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Back to the Future Part II", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Back to the Future Part III", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Bolt", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Pulp Fiction", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Dead Poets Society", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Wolf of Wall Street", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Yowis Ben", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Project Hail Mary", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Martian", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Bohemian Rhapsody", 0, 0, 0, 0, 0, 0, "5.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Nowhere Boy", 0, 0, 0, 0, 0, 0, "5.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["13 Going on 30", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Titanic", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["First Blood", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Rambo: First Blood Part II", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Kingsman: The Golden Circle", 0, 0, 0, 0, 0, 0, "8.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Rambo III", 0, 0, 0, 0, 0, 0, "5.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Rambo", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Spider-Man", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Spider-Man 2", 0, 0, 0, 0, 0, 0, "5.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Spider-Man 3", 0, 0, 0, 0, 0, 0, "5.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Rush Hour", 0, 0, 0, 0, 0, 0, "8.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Rush Hour 2", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Rush Hour 3", 0, 0, 0, 0, 0, 0, "6.7/10"]
                 },
                 {
                     image: "assets/collections/movies/theodyssey-2026.jpg",
                     cells: ["The Odyssey", 4.5, 5, 5, 5, 4.5, 5, "9.6/10"]
                 },
                 {
+                    image: "",
+                    cells: ["Dune", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Dune: Part Two", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Medium", 0, 0, 0, 0, 0, 0, "5.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Last House", 0, 0, 0, 0, 0, 0, "4.8/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Obsession", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Spider-Man: Brand New Day", 0, 0, 0, 0, 0, 0, "8.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Good, the Bad and the Ugly", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Agent Kim Reactivated", 0, 0, 0, 0, 0, 0, "8.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Inglourious Basterds", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Ghost in the Cell", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Matrix Reloaded", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Batman Begins", 0, 0, 0, 0, 0, 0, "8.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Dark Knight", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Dark Knight Rises", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Eyes Wide Shut", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Arrival", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Coraline", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "assets/collections/movies/djangounchained-2012.jpg",
+                    cells: ["Django Unchained", 4.5, 5, 4.5, 4.5, 5, 5, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Rise of the Planet of the Apes", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Dawn of the Planet of the Apes", 0, 0, 0, 0, 0, 0, "8.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Iron Man", 0, 0, 0, 0, 0, 0, "8.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Iron Man 2", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Thor", 0, 0, 0, 0, 0, 0, "8.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Captain America: The First Avenger", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Avengers", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Iron Man 3", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Thor: The Dark World", 0, 0, 0, 0, 0, 0, "5.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Avengers: Age of Ultron", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Captain America: Civil War", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Doctor Strange", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Guardians of the Galaxy Vol. 2", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Spider-Man: Homecoming", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Thor: Ragnarok", 0, 0, 0, 0, 0, 0, "8.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Avengers: Infinity War", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Captain Marvel", 0, 0, 0, 0, 0, 0, "5.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Avengers: Endgame", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Loki", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Spider-Man: Far From Home", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Spider-Man: No Way Home", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Grand Budapest Hotel", 0, 0, 0, 0, 0, 0, "9.5/10"]
+                },
+                {
+                    image: "",
+                    cells: ["A Complete Unknown", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Doctor Strange in the Multiverse of Madness", 0, 0, 0, 0, 0, 0, "4.8/10"]
+                },
+                {
+                    image: "",
+                    cells: ["The Invite", 0, 0, 0, 0, 0, 0, "7.6/10"]
+                },
+                {
+                    image: "",
+                    cells: ["Steve Jobs", 0, 0, 0, 0, 0, 0, "6.7/10"]
+                },
+                {
+                    image: "assets/collections/movies/paprika-2006.jpg",
+                    cells: ["Paprika", 4.5, 4.5, 4, 5, 5, 4.5, "9.2/10"]
+                },
+                {
                     image: "assets/collections/movies/paristexas-1984.jpg",
                     cells: ["Paris, Texas", 4.5, 5, 5, 5, 5, 5, "9.8/10"]
-                },
+                }
             ]
         }
     };
@@ -190,6 +779,9 @@ if (themeToggle) {
     }
 
     function renderStars(val) {
+        if (val === null || val === undefined || val === "") {
+            return '<span class="star-na">—</span>';
+        }
         const num = parseFloat(val) || 0;
         let html = "";
         for (let i = 1; i <= 5; i++) {
@@ -368,8 +960,12 @@ if (themeToggle) {
 
                 row.cells.forEach((cell, idx) => {
                     const td = document.createElement("td");
+                    // Show dash for empty imported ratings, except excluded titles - @{Big Pickle}
+                    const title = String(row.cells[0] || "");
+                    const keepStars = title === "A Clockwork Orange" || title === "Forrest Gump";
+                    const isEmptyStar = starCols.includes(idx) && !keepStars && (cell === 0 || cell === "0" || cell === "" || cell === "—");
                     if (starCols.includes(idx)) {
-                        td.innerHTML = renderStars(cell);
+                        td.innerHTML = isEmptyStar ? "—" : renderStars(cell);
                     } else {
                         td.textContent = cell;
                     }
@@ -410,9 +1006,15 @@ if (themeToggle) {
                         labelSpan.textContent = data.columns[idx] + ":";
                         const valSpan = document.createElement("span");
                         valSpan.className = "mobile-movie-val";
-                        valSpan.textContent = starCols.includes(idx) ? `${cell}/5` : cell;
-                        itemRow.append(labelSpan, valSpan);
-                        mDetails.appendChild(itemRow);
+                        // Show dash for empty imported ratings, except excluded titles - @{Big Pickle}
+                        const mobileTitle = String(row.cells[0] || "");
+                        const keepMobileStars = mobileTitle === "A Clockwork Orange" || mobileTitle === "Forrest Gump";
+                        const isEmptyMobileStar = starCols.includes(idx) && !keepMobileStars && (cell === 0 || cell === "0" || cell === "" || cell === "—");
+                        if (starCols.includes(idx)) {
+                            valSpan.textContent = isEmptyMobileStar ? "—" : `${cell}/5`;
+                        } else {
+                            valSpan.textContent = cell;
+                        }
                     });
 
                     if (ratingCol !== -1 && row.cells[ratingCol] !== undefined) {
