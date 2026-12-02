@@ -49,78 +49,12 @@ if (themeToggle) {
                 { label: "Date", col: "date" }
             ],
             items: [
-                {
-                    name: "oke",
-                    assets: ["assets/collections/time-capsule/best (1).jpg"],
-                    description: "oke",
-                    date: "2025-09-25"
-                },
-                {
-                    name: "17 an",
-                    assets: ["assets/collections/time-capsule/best (2).jpg"],
-                    description: "berangkat - upacara - ambil hadiah - pulang",
-                    date: "2026-08-17"
-                },
-                {
-                    name: "cat and tie",
-                    assets: ["assets/collections/time-capsule/best (3).jpg"],
-                    description: "tie",
-                    date: "2025-07-19"
-                },
-                {
-                    name: "full house",
-                    assets: ["assets/collections/time-capsule/best (4).jpg"],
-                    description: "almost almost",
-                    date: "2024-01-20"
-                },
-                {
-                    name: "Danone aqua internship",
-                    assets: ["assets/collections/time-capsule/best (5).jpg"],
-                    description: "orang prancis",
-                    date: "2024-10-10"
-                },
-                {
-                    name: "tahfidz sore",
-                    assets: ["assets/collections/time-capsule/best (6).jpg"],
-                    description: "rutin",
-                    date: "2026-04-29"
-                },
-                {
-                    name: "lastday at BLK",
-                    assets: ["assets/collections/time-capsule/best (7).jpg"],
-                    description: "where am i?",
-                    date: "2026-10-23"
-                },
-                {
-                    name: "billing team",
-                    assets: ["assets/collections/time-capsule/best (8).jpg"],
-                    description: "sama aja",
-                    date: "2024-11-23"
-                },
-                {
-                    name: "hari santri",
-                    assets: ["assets/collections/time-capsule/best (9).jpg"],
-                    description: "ga lengkap",
-                    date: "2025-10-23"
-                },
-                {
-                    name: "hari santri",
-                    assets: ["assets/collections/time-capsule/best (10).jpg"],
-                    description: "ye",
-                    date: "2025-10-23"
-                },
-                {
-                    name: "graduation",
-                    assets: ["assets/collections/time-capsule/best (11).jpg"],
-                    description: "begitulah",
-                    date: "2026-05-04"
-                },
-                {
-                    name: "day 1",
-                    assets: ["assets/collections/time-capsule/best (12).jpg"],
-                    description: "50",
-                    date: "2026-07-22"
-                }
+              {
+                name: "tes",
+                assets: ["assets/collections/"],
+                description: "tes",
+                date: "2025-09-25"
+              }
             ]
         },
         "movies": {
