@@ -1,5 +1,5 @@
-const lastUpdated = "Last updated: December 01, 2026";
-const special = "Thanks to Ann Song";
+const lastUpdated = "Last updated: December 02, 2026";
+const special = "every way";
 
 document.querySelectorAll(".last-updated").forEach(el => {
     el.textContent = lastUpdated;
@@ -40,7 +40,7 @@ if (themeToggle) {
 
 (function () {
     const collectionData = {
-        "time-capsule": {
+        "books": {
             type: "grid",
             title: "time capsule",
             defaultSort: { col: "date", dir: -1 },
