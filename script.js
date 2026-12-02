@@ -1,4 +1,4 @@
-const lastUpdated = "Last updated: December 02, 2026";
+const lastUpdated = "Last updated: December 03, 2026";
 const special = "dum tempus venit";
 
 document.querySelectorAll(".last-updated").forEach(el => {
@@ -35,6 +35,22 @@ if (themeToggle) {
         currentTheme = currentTheme === "dark" ? "light" : "dark";
         localStorage.setItem("theme", currentTheme);
         applyTheme(currentTheme);
+    });
+}
+
+const backToTop = document.getElementById("backToTop");
+const pageTitle = document.querySelector(".title");
+
+if (backToTop && pageTitle) {
+    const titleObserver = new IntersectionObserver(([entry]) => {
+        backToTop.classList.toggle("show", !entry.isIntersecting);
+    }, { threshold: 0 });
+
+    titleObserver.observe(pageTitle);
+
+    backToTop.addEventListener("click", () => {
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     });
 }
 

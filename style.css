@@ -10,7 +10,7 @@
 }
 
 html {
-    border-top: 4px solid var(--color-system);
+    border-top: 3.3px solid var(--color-system);
     scrollbar-gutter: stable;
 }
 
@@ -59,6 +59,8 @@ html {
 
     --body-font-size: 1rem;
     --body-font-family: "Figtree", sans-serif;
+
+    --back-to-top-bg: rgba(17, 17, 17, 0.6);
 }
 
 body::before {
@@ -79,6 +81,7 @@ body[data-theme="light"] {
     --primary-line: rgb(221, 221, 221);
     --muted-text: #444444;
     --color-system: blue;
+    --back-to-top-bg: rgba(255, 255, 255, 0.6);
 
 }
 
@@ -150,6 +153,66 @@ button {
     background-position-x: left;
     color: var(--color-system);
     /*align-items: center;*/
+}
+
+/* Back to top - mouse only (not in keyboard tab order) */
+.back-to-top {
+    position: fixed;
+    right: 4rem;
+    bottom: 1.5rem;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--color-system);
+    border-radius: 50%;
+    background: var(--back-to-top-bg);
+    color: var(--color-system);
+    cursor: pointer;
+    z-index: 900;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    transform: translateY(0) scale(1.08);
+}
+
+.back-to-top-arrow {
+    font-size: 0.7rem;
+    line-height: 1;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .back-to-top {
+        right: 2.5rem;
+        bottom: 1rem;
+        width: 24px;
+        height: 24px;
+    }
+
+    .back-to-top-arrow {
+        font-size: 0.65rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .back-to-top,
+    .back-to-top:hover {
+        transition: none;
+        transform: none;
+    }
 }
 
 .title h1 {
