@@ -6,7 +6,6 @@ html {
     scrollbar-gutter: stable;
 }
 
-
 * {
     margin: 0;
     padding: 0;
@@ -1295,4 +1294,3 @@ footer {
         color: var(--color-system);
     }
 }
-
