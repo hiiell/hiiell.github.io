@@ -999,6 +999,97 @@ footer {
     text-decoration-color: var(--color-system);
 }
 
+.elsewhere-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+    align-items: stretch;
+}
+
+.elsewhere-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1rem;
+    border: 1px solid var(--primary-line);
+    border-radius: 11px;
+    background: transparent;
+    color: var(--primary-text);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.elsewhere-card:hover {
+    border-color: var(--color-system);
+    color: var(--color-system);
+    transform: translateY(-2px);
+}
+
+.elsewhere-card:focus-visible {
+    border-color: var(--color-system);
+    color: var(--color-system);
+    outline: 2px solid var(--color-system);
+    outline-offset: 2px;
+}
+
+.elsewhere-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.elsewhere-icon {
+    display: inline-flex;
+    width: 26px;
+    height: 26px;
+    color: inherit;
+}
+
+.elsewhere-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.elsewhere-arrow {
+    font-family: var(--body-font-family);
+    font-size: 0.8rem;
+    line-height: 1;
+    color: var(--label-text);
+}
+
+.elsewhere-name {
+    font-family: var(--body-font-family);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: inherit;
+}
+
+.elsewhere-handle {
+    font-family: var(--body-font-family);
+    font-size: 0.78rem;
+    color: var(--muted-text);
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+    .elsewhere-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .elsewhere-card,
+    .elsewhere-card:hover {
+        transition: none;
+        transform: none;
+    }
+}
+
 /* Modal */
 .modal-overlay {
     position: fixed;
