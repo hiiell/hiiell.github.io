@@ -718,7 +718,7 @@ if (backToTop && pageTitle) {
       },
       "elsewhere": {
             type: "links",
-            title: "somewhere between who i was and who i'm becoming, i keep finding pieces of myself.",
+            title: `"somewhere between who i was and who i'm becoming, i keep finding pieces of myself."`,
             items: [
                 {
                     name: "Instagram",
