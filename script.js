@@ -729,7 +729,7 @@ if (backToTop && pageTitle) {
                 {
                     name: "Duolingo",
                     handle: "@hilalunivers",
-                    url: "https://www.duolingo.com/profile/hilalunivers",
+                    url: "https://www.duolingo.com/profile/Hilalunivers",
                     icon: "duolingo"
                 },
                 {
