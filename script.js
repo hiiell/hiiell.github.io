@@ -72,7 +72,7 @@ if (backToTop && pageTitle) {
     const collectionData = {
         "books": {
             type: "grid",
-            title: "time capsule",
+            title: "books",
             defaultSort: { col: "date", dir: -1 },
             sortOptions: [
                 { label: "A–Z", col: "name" },
