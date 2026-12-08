@@ -10,7 +10,7 @@
 }
 
 html {
-    border-top: 3.3px solid var(--color-system);
+    border-top: 3px solid var(--color-system);
     scrollbar-gutter: stable;
 }
 
