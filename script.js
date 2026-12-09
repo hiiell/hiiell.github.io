@@ -1,4 +1,4 @@
-const lastUpdated = "Last updated: December 08, 2026";
+const lastUpdated = "Last updated: December 09, 2026";
 const special = "Some day, One day 0:49";
 
 document.querySelectorAll(".last-updated").forEach(el => {
@@ -1175,4 +1175,84 @@ if (backToTop && pageTitle) {
             }
         }
     });
+})();
+
+(function () {
+    const canvas = document.createElement("canvas");
+    canvas.id = "snow-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let flakes = [];
+
+    function createFlake(randomY) {
+        const radius = 1 + Math.random() * 2.2;
+        return {
+            x: Math.random() * width,
+            y: randomY ? Math.random() * height : -radius,
+            radius,
+            speed: 25 + (radius / 3.2) * 55 + Math.random() * 15,
+            alpha: 0.25 + Math.random() * 0.55
+        };
+    }
+
+    function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = Math.min(120, Math.max(40, Math.floor((width * height) / 14000)));
+        while (flakes.length < targetCount) {
+            flakes.push(createFlake(true));
+        }
+        if (flakes.length > targetCount) {
+            flakes.length = targetCount;
+        }
+        for (let i = 0; i < flakes.length; i++) {
+            if (flakes[i].x > width) flakes[i].x = Math.random() * width;
+        }
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+
+    let lastTime = performance.now();
+
+    function tick(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        ctx.clearRect(0, 0, width, height);
+
+        const isLight = document.body.dataset.theme === "light";
+        const rgb = isLight ? "120, 160, 200" : "255, 255, 255";
+
+        for (let i = 0; i < flakes.length; i++) {
+            const flake = flakes[i];
+            flake.y += flake.speed * dt;
+
+            if (flake.y - flake.radius > height) {
+                flake.y = -flake.radius;
+                flake.x = Math.random() * width;
+            }
+
+            ctx.beginPath();
+            ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${rgb}, ${flake.alpha})`;
+            ctx.fill();
+        }
+
+        requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
 })();
