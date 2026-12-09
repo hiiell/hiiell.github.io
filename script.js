@@ -31,9 +31,15 @@ const themeToggle = document.getElementById("themeToggle");
 
 let currentTheme = localStorage.getItem("theme") || "dark";
 
+const MOON_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+const SUN_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+
 function updateThemeLabel() {
     if (themeToggle) {
-        themeToggle.textContent = currentTheme;
+        const isDark = currentTheme === "dark";
+        themeToggle.innerHTML = isDark ? MOON_ICON : SUN_ICON;
+        themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+        themeToggle.title = isDark ? "Dark mode" : "Light mode";
     }
 }
 
@@ -1178,6 +1184,29 @@ if (backToTop && pageTitle) {
 })();
 
 (function () {
+
+  // sring (Mar-May), Summer (Jun-Aug), Autumn (Sep-Nov), Winter (Dec-Feb)
+    const SEASON_OVERRIDE = "spring";
+
+    function getCurrentSeason() {
+        if (SEASON_OVERRIDE) return SEASON_OVERRIDE;
+        const month = new Date().getMonth();
+        if (month >= 2 && month <= 4) return "spring";
+        if (month >= 5 && month <= 7) return "summer";
+        if (month >= 8 && month <= 10) return "autumn";
+        return "winter";
+    }
+
+    const season = getCurrentSeason();
+
+    if (season === "summer") {
+        const glare = document.createElement("div");
+        glare.id = "summer-glare";
+        glare.setAttribute("aria-hidden", "true");
+        document.body.appendChild(glare);
+        return;
+    }
+
     const canvas = document.createElement("canvas");
     canvas.id = "snow-canvas";
     canvas.setAttribute("aria-hidden", "true");
@@ -1189,17 +1218,66 @@ if (backToTop && pageTitle) {
     let width = 0;
     let height = 0;
     let dpr = 1;
-    let flakes = [];
+    let particles = [];
 
-    function createFlake(randomY) {
-        const radius = 1 + Math.random() * 2.2;
+    const AUTUMN_COLORS = [
+        "217, 93, 57",
+        "224, 122, 47",
+        "196, 74, 41",
+        "181, 101, 29",
+        "212, 160, 55"
+    ];
+
+    function createParticle(randomY) {
+        if (season === "winter") {
+            const radius = 1 + Math.random() * 2.2;
+            return {
+                x: Math.random() * width,
+                y: randomY ? Math.random() * height : -radius,
+                radius,
+                speed: 25 + (radius / 3.2) * 55 + Math.random() * 15,
+                alpha: 0.25 + Math.random() * 0.55
+            };
+        }
+
+        if (season === "spring") {
+            const size = 4 + Math.random() * 4.5;
+            return {
+                x: Math.random() * width,
+                y: randomY ? Math.random() * height : -size * 2,
+                size,
+                speed: 28 + Math.random() * 32,
+                drift: (Math.random() - 0.35) * 22,
+                swayPhase: Math.random() * Math.PI * 2,
+                swaySpeed: 1 + Math.random() * 1.4,
+                angle: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 1.8,
+                alpha: 0.45 + Math.random() * 0.4
+            };
+        }
+
+        // Autumn
+        const size = 6 + Math.random() * 6;
         return {
             x: Math.random() * width,
-            y: randomY ? Math.random() * height : -radius,
-            radius,
-            speed: 25 + (radius / 3.2) * 55 + Math.random() * 15,
-            alpha: 0.25 + Math.random() * 0.55
+            y: randomY ? Math.random() * height : -size * 2,
+            size,
+            speed: 32 + Math.random() * 38,
+            drift: (Math.random() - 0.5) * 24,
+            swayPhase: Math.random() * Math.PI * 2,
+            swaySpeed: 0.9 + Math.random() * 1.3,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 2.2,
+            color: AUTUMN_COLORS[Math.floor(Math.random() * AUTUMN_COLORS.length)],
+            alpha: 0.55 + Math.random() * 0.35
         };
+    }
+
+    function getTargetCount() {
+        if (season === "winter") {
+            return Math.min(120, Math.max(40, Math.floor((width * height) / 14000)));
+        }
+        return Math.min(55, Math.max(20, Math.floor((width * height) / 28000)));
     }
 
     function resize() {
@@ -1210,16 +1288,54 @@ if (backToTop && pageTitle) {
         canvas.height = Math.floor(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const targetCount = Math.min(120, Math.max(40, Math.floor((width * height) / 14000)));
-        while (flakes.length < targetCount) {
-            flakes.push(createFlake(true));
+        const targetCount = getTargetCount();
+        while (particles.length < targetCount) {
+            particles.push(createParticle(true));
         }
-        if (flakes.length > targetCount) {
-            flakes.length = targetCount;
+        if (particles.length > targetCount) {
+            particles.length = targetCount;
         }
-        for (let i = 0; i < flakes.length; i++) {
-            if (flakes[i].x > width) flakes[i].x = Math.random() * width;
+        for (let i = 0; i < particles.length; i++) {
+            if (particles[i].x > width) particles[i].x = Math.random() * width;
         }
+    }
+
+    function drawPetal(p, isLight) {
+        const rgb = isLight ? "235, 130, 160" : "255, 192, 208";
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size * 0.6);
+        ctx.bezierCurveTo(p.size * 0.55, -p.size * 0.2, p.size * 0.45, p.size * 0.5, 0, p.size * 0.65);
+        ctx.bezierCurveTo(-p.size * 0.45, p.size * 0.5, -p.size * 0.55, -p.size * 0.2, 0, -p.size * 0.6);
+        ctx.fillStyle = `rgba(${rgb}, ${p.alpha})`;
+        ctx.fill();
+        ctx.restore();
+    }
+
+    function drawLeaf(p) {
+        const s = p.size * 0.55;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 1.2);
+        ctx.lineTo(s * 0.35, -s * 0.45);
+        ctx.lineTo(s * 1.1, -s * 0.55);
+        ctx.lineTo(s * 0.55, 0);
+        ctx.lineTo(s * 0.9, s * 0.65);
+        ctx.lineTo(s * 0.2, s * 0.45);
+        ctx.lineTo(0, s * 1.15);
+        ctx.lineTo(-s * 0.2, s * 0.45);
+        ctx.lineTo(-s * 0.9, s * 0.65);
+        ctx.lineTo(-s * 0.55, 0);
+        ctx.lineTo(-s * 1.1, -s * 0.55);
+        ctx.lineTo(-s * 0.35, -s * 0.45);
+        ctx.closePath();
+        ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+        ctx.fill();
+        ctx.restore();
     }
 
     resize();
@@ -1234,21 +1350,46 @@ if (backToTop && pageTitle) {
         ctx.clearRect(0, 0, width, height);
 
         const isLight = document.body.dataset.theme === "light";
-        const rgb = isLight ? "120, 160, 200" : "255, 255, 255";
 
-        for (let i = 0; i < flakes.length; i++) {
-            const flake = flakes[i];
-            flake.y += flake.speed * dt;
+        if (season === "winter") {
+            const rgb = isLight ? "120, 160, 200" : "255, 255, 255";
+            for (let i = 0; i < particles.length; i++) {
+                const flake = particles[i];
+                flake.y += flake.speed * dt;
 
-            if (flake.y - flake.radius > height) {
-                flake.y = -flake.radius;
-                flake.x = Math.random() * width;
+                if (flake.y - flake.radius > height) {
+                    flake.y = -flake.radius;
+                    flake.x = Math.random() * width;
+                }
+
+                ctx.beginPath();
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${rgb}, ${flake.alpha})`;
+                ctx.fill();
             }
+        } else {
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.swayPhase += p.swaySpeed * dt;
+                p.y += p.speed * dt;
+                p.x += (p.drift + Math.sin(p.swayPhase) * 18) * dt;
+                p.angle += p.spin * dt;
 
-            ctx.beginPath();
-            ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${rgb}, ${flake.alpha})`;
-            ctx.fill();
+                if (p.y - p.size * 2 > height) {
+                    p.y = -p.size * 2;
+                    p.x = Math.random() * width;
+                } else if (p.x < -p.size * 2) {
+                    p.x = width + p.size * 2;
+                } else if (p.x > width + p.size * 2) {
+                    p.x = -p.size * 2;
+                }
+
+                if (season === "spring") {
+                    drawPetal(p, isLight);
+                } else {
+                    drawLeaf(p);
+                }
+            }
         }
 
         requestAnimationFrame(tick);
