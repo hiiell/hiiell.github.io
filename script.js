@@ -1186,7 +1186,7 @@ if (backToTop && pageTitle) {
 (function () {
 
   // sring (Mar-May), Summer (Jun-Aug), Autumn (Sep-Nov), Winter (Dec-Feb)
-    const SEASON_OVERRIDE = null ;
+    const SEASON_OVERRIDE = null;
 
     function getCurrentSeason() {
         if (SEASON_OVERRIDE) return SEASON_OVERRIDE;
