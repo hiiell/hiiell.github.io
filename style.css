@@ -128,7 +128,8 @@ button {
 }
 
 
-.theme-toggle {
+.theme-toggle,
+.season-toggle {
     background: none;
     border: none;
     color: var(--primary-text);
@@ -142,16 +143,22 @@ button {
     transition: color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
 }
 
-.theme-toggle svg {
+.theme-toggle svg,
+.season-toggle svg {
     width: 16px;
     height: 16px;
     display: block;
 }
 
-.theme-toggle:where(:hover, :focus-visible) {
+.theme-toggle:where(:hover, :focus-visible),
+.season-toggle:where(:hover, :focus-visible) {
     color: var(--color-system);
     opacity: 1;
     transform: scale(1.1);
+}
+
+.season-toggle.is-off {
+    opacity: 0.45;
 }
 
 .lang-toggle {
@@ -693,7 +700,8 @@ footer {
 
     /**/
 
-    .theme-toggle {
+    .theme-toggle,
+    .season-toggle {
         padding: 5px;
     }
 
@@ -1491,26 +1499,28 @@ footer {
     top: 0;
     left: 0;
     width: 100%;
-    height: 65vh;
+    height: 50vh;
     pointer-events: none;
     z-index: 999;
     opacity: 1;
     transition: opacity 0.6s ease;
     background:
-        radial-gradient(ellipse 75% 55% at 50% -10%, rgba(255, 220, 130, 0.38) 0%, rgba(255, 205, 100, 0.14) 45%, transparent 75%),
-        radial-gradient(ellipse 40% 45% at 75% -5%, rgba(255, 235, 175, 0.25) 0%, transparent 70%),
-        linear-gradient(165deg, rgba(255, 230, 160, 0.16) 0%, transparent 45%),
-        linear-gradient(195deg, rgba(255, 215, 130, 0.14) 0%, transparent 50%);
-    animation: summerGlarePulse 6s ease-in-out infinite alternate;
+        radial-gradient(ellipse 70% 50% at 50% -12%, rgba(255, 225, 145, 0.18) 0%, rgba(255, 210, 115, 0.06) 45%, transparent 75%),
+        radial-gradient(ellipse 35% 40% at 75% -8%, rgba(255, 238, 185, 0.11) 0%, transparent 70%),
+        linear-gradient(165deg, rgba(255, 230, 160, 0.07) 0%, transparent 42%),
+        linear-gradient(195deg, rgba(255, 215, 130, 0.06) 0%, transparent 46%);
+    animation: summerGlarePulse 7s ease-in-out infinite alternate;
+}
+
+#summer-glare.is-hidden {
+    opacity: 0;
 }
 
 @keyframes summerGlarePulse {
     0% {
         transform: scale(1);
-        filter: brightness(1);
     }
     100% {
-        transform: scale(1.04);
-        filter: brightness(1.08);
+        transform: scale(1.02);
     }
 }

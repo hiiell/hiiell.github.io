@@ -1186,7 +1186,7 @@ if (backToTop && pageTitle) {
 (function () {
 
   // sring (Mar-May), Summer (Jun-Aug), Autumn (Sep-Nov), Winter (Dec-Feb)
-    const SEASON_OVERRIDE = "spring";
+    const SEASON_OVERRIDE = null ;
 
     function getCurrentSeason() {
         if (SEASON_OVERRIDE) return SEASON_OVERRIDE;
@@ -1198,12 +1198,76 @@ if (backToTop && pageTitle) {
     }
 
     const season = getCurrentSeason();
+    let isEffectEnabled = localStorage.getItem("seasonEffect") !== "off";
+
+    const SEASON_ICONS = {
+        spring: `<path d="M12 10.5c0-3 2-5.5 4.5-6.5-1 2.5-1 5 0 6.5-1.5 1-3 1-4.5 0zM12 10.5c0-3-2-5.5-4.5-6.5 1 2.5 1 5 0 6.5 1.5 1 3 1 4.5 0zM12 10.5v10M12 17c-2.5 0-4.5-1.5-5.5-3.5 2-.5 4 .5 5.5 3.5z"/>`,
+        summer: `<path d="M12 3l1.4 3.6L17 8l-3.6 1.4L12 13l-1.4-3.6L7 8l3.6-1.4L12 3zM5 15l.8 2.2L8 18l-2.2.8L5 21l-.8-2.2L2 18l2.2-.8L5 15zM18.5 13l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8.8-1.7z"/>`,
+        autumn: `<path d="M19 4C11 4 6 9 6 17c0 1 .2 2 .5 3 1 .3 2 .5 3 .5 8 0 13-5 13-13 0-1.2-.2-2.4-.5-3.5-.8 0-2-.1-3 0z"/><path d="M6.5 20L15 11.5"/>`,
+        winter: `<path d="M12 2v20M3.34 7l17.32 10M20.66 7L3.34 17"/>`
+    };
+
+    function getSeasonIcon(activeSeason, enabled) {
+        const shape = SEASON_ICONS[activeSeason] || SEASON_ICONS.winter;
+        const slash = enabled ? "" : `<line x1="3" y1="3" x2="21" y2="21" stroke-width="2"/>`;
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}${slash}</svg>`;
+    }
+
+    const navRow = document.querySelector(".nav-row");
+    const themeBtn = document.getElementById("themeToggle");
+    let seasonToggle = null;
+
+    if (navRow) {
+        seasonToggle = document.createElement("button");
+        seasonToggle.id = "seasonToggle";
+        seasonToggle.className = "season-toggle";
+        seasonToggle.type = "button";
+        if (themeBtn && themeBtn.parentNode === navRow) {
+            navRow.insertBefore(seasonToggle, themeBtn);
+        } else {
+            navRow.appendChild(seasonToggle);
+        }
+    }
+
+    function updateSeasonToggleUI() {
+        if (!seasonToggle) return;
+        seasonToggle.innerHTML = getSeasonIcon(season, isEffectEnabled);
+        seasonToggle.classList.toggle("is-off", !isEffectEnabled);
+        seasonToggle.setAttribute("aria-pressed", String(isEffectEnabled));
+        seasonToggle.setAttribute("aria-label", isEffectEnabled ? "Turn off seasonal effect" : "Turn on seasonal effect");
+        seasonToggle.title = isEffectEnabled ? `${season}` : `${season}`;
+    }
+
+    updateSeasonToggleUI();
 
     if (season === "summer") {
         const glare = document.createElement("div");
         glare.id = "summer-glare";
         glare.setAttribute("aria-hidden", "true");
+        glare.classList.toggle("is-hidden", !isEffectEnabled);
         document.body.appendChild(glare);
+
+        function updateGlareScroll() {
+            if (!isEffectEnabled) {
+                glare.style.opacity = "";
+                return;
+            }
+            const progress = Math.min(1, window.scrollY / 500);
+            glare.style.opacity = (1 - progress * 0.85).toFixed(2);
+        }
+
+        updateGlareScroll();
+        window.addEventListener("scroll", updateGlareScroll, { passive: true });
+
+        if (seasonToggle) {
+            seasonToggle.addEventListener("click", () => {
+                isEffectEnabled = !isEffectEnabled;
+                localStorage.setItem("seasonEffect", isEffectEnabled ? "on" : "off");
+                glare.classList.toggle("is-hidden", !isEffectEnabled);
+                updateGlareScroll();
+                updateSeasonToggleUI();
+            });
+        }
         return;
     }
 
@@ -1315,26 +1379,31 @@ if (backToTop && pageTitle) {
     }
 
     function drawLeaf(p) {
-        const s = p.size * 0.55;
+        const s = p.size * 0.72;
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.angle);
+
         ctx.beginPath();
-        ctx.moveTo(0, -s * 1.2);
-        ctx.lineTo(s * 0.35, -s * 0.45);
-        ctx.lineTo(s * 1.1, -s * 0.55);
-        ctx.lineTo(s * 0.55, 0);
-        ctx.lineTo(s * 0.9, s * 0.65);
-        ctx.lineTo(s * 0.2, s * 0.45);
-        ctx.lineTo(0, s * 1.15);
-        ctx.lineTo(-s * 0.2, s * 0.45);
-        ctx.lineTo(-s * 0.9, s * 0.65);
-        ctx.lineTo(-s * 0.55, 0);
-        ctx.lineTo(-s * 1.1, -s * 0.55);
-        ctx.lineTo(-s * 0.35, -s * 0.45);
-        ctx.closePath();
+        ctx.moveTo(0, -s * 1.15);
+        ctx.bezierCurveTo(s * 0.75, -s * 0.45, s * 0.85, s * 0.45, 0, s * 0.9);
+        ctx.bezierCurveTo(-s * 0.85, s * 0.45, -s * 0.75, -s * 0.45, 0, -s * 1.15);
         ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
         ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 0.85);
+        ctx.lineTo(0, s * 0.9);
+        ctx.quadraticCurveTo(s * 0.14, s * 1.2, s * 0.06, s * 1.42);
+        ctx.moveTo(0, -s * 0.2);
+        ctx.lineTo(s * 0.34, -s * 0.48);
+        ctx.moveTo(0, s * 0.22);
+        ctx.lineTo(-s * 0.36, -s * 0.08);
+        ctx.strokeStyle = `rgba(${p.color}, ${Math.min(1, p.alpha + 0.2)})`;
+        ctx.lineWidth = Math.max(0.8, s * 0.11);
+        ctx.lineCap = "round";
+        ctx.stroke();
+
         ctx.restore();
     }
 
@@ -1342,8 +1411,10 @@ if (backToTop && pageTitle) {
     window.addEventListener("resize", resize);
 
     let lastTime = performance.now();
+    let rafId = null;
 
     function tick(now) {
+        if (!isEffectEnabled) return;
         const dt = Math.min((now - lastTime) / 1000, 0.05);
         lastTime = now;
 
@@ -1392,8 +1463,29 @@ if (backToTop && pageTitle) {
             }
         }
 
-        requestAnimationFrame(tick);
+        rafId = requestAnimationFrame(tick);
     }
 
-    requestAnimationFrame(tick);
+    if (isEffectEnabled) {
+        rafId = requestAnimationFrame(tick);
+    }
+
+    if (seasonToggle) {
+        seasonToggle.addEventListener("click", () => {
+            isEffectEnabled = !isEffectEnabled;
+            localStorage.setItem("seasonEffect", isEffectEnabled ? "on" : "off");
+            updateSeasonToggleUI();
+
+            if (isEffectEnabled) {
+                lastTime = performance.now();
+                rafId = requestAnimationFrame(tick);
+            } else {
+                if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                ctx.clearRect(0, 0, width, height);
+            }
+        });
+    }
 })();
