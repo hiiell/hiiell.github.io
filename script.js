@@ -1,5 +1,5 @@
-const lastUpdated = "Last updated: December 09, 2026";
-const special = "Some day, One day 0:49";
+const lastUpdated = "Last updated: December 10, 2026";
+const special = "built with love";
 
 document.querySelectorAll(".last-updated").forEach(el => {
     el.textContent = lastUpdated;
